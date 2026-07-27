@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herb catalogue · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+<header class="site-header"><a class="brand" th:href="@{/}">Materia Medica</a><nav><a th:href="@{/remedies}">Remedy records</a><a th:href="@{/login}">Log in</a></nav></header>
+<main>
+    <div class="page-heading"><div><p class="eyebrow">Searchable catalogue</p><h1>Herbs</h1></div><a class="button" th:href="@{/admin/herbs/new}">Add herb</a></div>
+    <form class="filters" method="get" th:action="@{/herbs}">
+        <label for="search">Search by plant, effect, organ, or reported use</label>
+        <input id="search" type="search" name="search" th:value="${search}" placeholder="e.g. skin, digestive, ginger">
+        <label for="plantType">Plant type</label>
+        <select id="plantType" name="plantType"><option value="">All types</option><option th:each="type : ${plantTypes}" th:value="${type}" th:text="${type}" th:selected="${type == selectedPlantType}"></option></select>
+        <button type="submit">Search</button>
+    </form>
+    <p class="result-count" th:text="${#lists.size(herbs) + ' result(s)'}">0 result(s)</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Herb</th><th>Scientific name</th><th>Type</th><th>Reported uses / organs</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="herb : ${herbs}">
+                <td th:text="${herb.commonName}">Chamomile</td><td><em th:text="${herb.scientificName}">Matricaria chamomilla</em></td><td th:text="${herb.plantType}">HERB</td>
+                <td><span class="tag" th:each="useCase : ${herb.useCases}" th:text="${useCase.effect}">calming</span></td>
+                <td><a th:href="@{/herbs/{id}(id=${herb.id})}">View</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(herbs)}"><td colspan="5">No herbs match this search yet.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${herb.commonName + ' · Materia Medica'}">Herb · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+<header class="site-header"><a class="brand" th:href="@{/}">Materia Medica</a><nav><a th:href="@{/herbs}">Back to catalogue</a><a th:href="@{/remedies}">Remedy records</a></nav></header>
+<main class="detail-grid">
+    <article>
+        <p class="eyebrow" th:text="${herb.plantType}">HERB</p><h1 th:text="${herb.commonName}">Chamomile</h1>
+        <p class="latin" th:text="${herb.scientificName}">Matricaria chamomilla</p>
+        <p th:text="${herb.description}">Description</p>
+        <a class="button" th:href="@{/admin/herbs/{id}/edit(id=${herb.id})}">Edit herb</a>
+    </article>
+    <aside>
+        <section class="notice caution"><h2>Safety first</h2><p th:text="${herb.safetySummary}">Check safety.</p></section>
+        <section><h2>Reported uses</h2>
+            <div class="use-case" th:each="useCase : ${herb.useCases}"><h3 th:text="${useCase.name}">Use</h3><p th:text="${useCase.description}">Description</p><p><span class="tag" th:text="${useCase.evidenceLevel}">TRADITIONAL_USE</span><span th:each="organ : ${useCase.organs}" class="tag" th:text="${organ}">Skin</span></p></div>
+        </section>
+        <p th:if="${herb.primarySourceUrl != null}"><a th:href="${herb.primarySourceUrl}" rel="noopener noreferrer" target="_blank">View primary source</a></p>
+    </aside>
+</main>
+</body>
+</html>

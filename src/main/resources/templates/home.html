@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materia Medica</title>
+    <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}">Materia Medica</a>
+    <nav aria-label="Main navigation">
+        <a th:href="@{/herbs}">Herb catalogue</a>
+        <a th:href="@{/remedies}">Remedy records</a>
+        <a th:href="@{/admin/herbs/new}">Manage catalogue</a>
+        <a th:href="@{/login}">Log in</a>
+    </nav>
+</header>
+<main>
+    <section class="hero">
+        <p class="eyebrow">Personal herbal reference</p>
+        <h1>Know the plant. Keep the source. Respect the caution.</h1>
+        <p>Search a growing catalogue of herbs, reported uses, organ systems, remedy records, and safety notes.</p>
+        <div class="actions">
+            <a class="button" th:href="@{/herbs}">Browse herbs</a>
+            <a class="button button-secondary" th:href="@{/remedies}">View remedies</a>
+        </div>
+    </section>
+    <section class="stats" aria-label="Catalogue summary">
+        <div><strong th:text="${herbCount}">0</strong><span>herbs recorded</span></div>
+        <div><strong th:text="${recipeCount}">0</strong><span>remedy records</span></div>
+        <div><strong>Source-first</strong><span>evidence and cautions shown</span></div>
+    </section>
+    <section class="notice">
+        <h2>Important safety note</h2>
+        <p>This catalogue is educational. It does not diagnose, treat, cure, or replace advice from a qualified health professional. Review interactions, allergies, pregnancy considerations, and source-specific cautions before using any herb.</p>
+    </section>
+</main>
+<footer>Materia Medica · source-attributed personal catalogue</footer>
+</body>
+</html>

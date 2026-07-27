@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body class="narrow-page">
+<main class="auth-card">
+    <a class="brand" th:href="@{/}">Materia Medica</a>
+    <h1>Log in</h1>
+    <p>Use an account to save personal remedy records and notes.</p>
+    <p class="error-message" th:if="${param.error}">The username or password was not accepted.</p>
+    <p class="success-message" th:if="${param.logout}">You have been logged out.</p>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Log in</button>
+    </form>
+    <p class="muted">Development accounts are documented in the README and must be changed before deployment.</p>
+</main>
+</body>
+</html>
