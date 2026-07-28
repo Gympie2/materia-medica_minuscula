@@ -32,6 +32,10 @@ public class NoteService {
                 .map(CatalogMapper::toResponse).toList();
     }
 
+    public NoteResponse findForEditor(Long id, String username, boolean admin) {
+        return CatalogMapper.toResponse(getOwnedNote(id, username, admin));
+    }
+
     @Transactional
     public NoteResponse create(NoteRequest request, String username) {
         AppUser user = userRepository.findByUsername(username)

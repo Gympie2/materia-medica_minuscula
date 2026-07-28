@@ -13,6 +13,12 @@ Prerequisites: Java 17 or newer (Java 21 is supported) and no separate database 
 
 Open [http://localhost:8080](http://localhost:8080). The H2 development console is available at `/h2-console`.
 
+The default `dev` profile uses an H2 **in-memory** database, as requested in the brief, so its data resets when the application stops. For a persistent deployment, activate the PostgreSQL profile and supply `DATABASE_URL`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD`:
+
+```bash
+SPRING_PROFILES_ACTIVE=prod ./mvnw spring-boot:run
+```
+
 Development accounts:
 
 - `admin` / `change-me` — `ADMIN` and `USER`
@@ -25,14 +31,14 @@ These credentials exist only to demonstrate authentication and authorization. Re
 | Requirement | Implementation |
 | --- | --- |
 | Spring Boot / Java / Maven | Spring Boot 3.5.0, Java 17 target, Maven Wrapper |
-| REST API | JSON CRUD endpoints for herbs, use cases, remedies, and notes |
-| Security | BCrypt passwords, form login/logout, `ADMIN`/`USER` roles, owner checks |
+| REST API | JSON CRUD endpoints for herbs, use cases, remedies, notes, and administrator-managed accounts |
+| Security | BCrypt passwords, form login/logout, `ADMIN`/`USER` roles, owner checks, and administrator-only account API |
 | Three related entities | `Herb` ↔ `UseCase`, `RemedyRecipe` ↔ `Herb`, recipes/notes → `AppUser` |
 | JPA + Hibernate | Spring Data repositories, entity mappings, custom catalogue search JPQL query |
-| Database | Local file-backed H2 database with automatically updated schema |
-| Testing | Unit/service, repository/JPA, controller/API, and application-context tests |
-| Web interface | Thymeleaf dashboard, navigation, sign-up/login, community herb-contribution form, validation messages, tables, and search/filter |
-| Exceptions and validation | REST exception advice, friendly HTML errors, Bean Validation DTOs/forms |
+| Database | H2 in-memory development profile and PostgreSQL production profile; both update the schema automatically |
+| Testing | Unit/service, repository/JPA, controller/API, application-context, and security-authorization tests |
+| Web interface | Thymeleaf dashboard, navigation, sign-up/login, account-management table, personal-record forms, validation messages, and search/filter |
+| Exceptions and validation | REST exception advice for not-found, forbidden, validation, conflict, and unexpected errors; friendly HTML errors and Bean Validation DTOs/forms |
 
 ## Main routes
 
@@ -40,8 +46,11 @@ These credentials exist only to demonstrate authentication and authorization. Re
 - `GET` / `POST /signup` — create a personal `USER` account
 - `GET /herbs?search=skin&plantType=HERB` — searchable, filterable catalogue UI
 - `GET /remedies` — public remedy-record UI
+- `GET /my-records` — signed-in user's remedy records and notes; includes create, edit, and delete forms
+- `GET /admin/users` — administrator account-management dashboard with a user table and role editor
 - `GET /sources` — source policy, recommended catalogue sources, and image-credit practice
 - `GET /api/herbs`, `/api/use-cases`, `/api/recipes` — public read API
+- `GET`, `POST`, `PUT`, `DELETE /api/users/**` — administrator-only account CRUD API
 - `POST`, `PUT`, `DELETE /api/herbs/**` and `/api/use-cases/**` — admin only
 - `POST`, `PUT`, `DELETE /api/recipes/**` and `/api/notes/**` — authenticated; users can edit only their own records
 

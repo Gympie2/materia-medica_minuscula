@@ -58,4 +58,14 @@ public class AppUser {
     public String getPasswordHash() { return passwordHash; }
     public String getDisplayName() { return displayName; }
     public Set<Role> getRoles() { return roles; }
+
+    public void updateAccount(String displayName, String email, Set<Role> roles) {
+        this.displayName = displayName;
+        this.email = email;
+        this.roles = new LinkedHashSet<>(roles);
+    }
+
+    public void changePassword(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 }

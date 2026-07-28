@@ -40,6 +40,16 @@ public class RecipeService {
         return CatalogMapper.toResponse(getRecipe(id));
     }
 
+    public List<RecipeResponse> findMine(String username) {
+        return recipeRepository.findByAuthorUsernameOrderByTitleAsc(username).stream().map(CatalogMapper::toResponse).toList();
+    }
+
+    public RecipeResponse findForEditor(Long id, String username, boolean admin) {
+        RemedyRecipe recipe = getRecipe(id);
+        assertOwnerOrAdmin(recipe, username, admin);
+        return CatalogMapper.toResponse(recipe);
+    }
+
     @Transactional
     public RecipeResponse create(RecipeRequest request, String username) {
         RemedyRecipe recipe = new RemedyRecipe(request.title().trim(), request.summary().trim(),

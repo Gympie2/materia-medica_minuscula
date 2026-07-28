@@ -24,6 +24,11 @@ public class RestExceptionHandler {
         return response(HttpStatus.FORBIDDEN, exception.getMessage(), Map.of());
     }
 
+    @ExceptionHandler(ResourceConflictException.class)
+    ResponseEntity<ApiError> conflict(ResourceConflictException exception) {
+        return response(HttpStatus.CONFLICT, exception.getMessage(), Map.of());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<ApiError> validation(MethodArgumentNotValidException exception) {
         Map<String, String> errors = new LinkedHashMap<>();
@@ -31,6 +36,11 @@ public class RestExceptionHandler {
             errors.put(error.getField(), error.getDefaultMessage());
         }
         return response(HttpStatus.BAD_REQUEST, "Validation failed.", errors);
+    }
+
+    @ExceptionHandler(Exception.class)
+    ResponseEntity<ApiError> generic(Exception exception) {
+        return response(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred.", Map.of());
     }
 
     private ResponseEntity<ApiError> response(HttpStatus status, String message, Map<String, String> fieldErrors) {

@@ -275,6 +275,42 @@ fieldset legend { padding: 0 6px; }
 .alert { margin: 15px 0; padding: 11px 13px; border-radius: 10px; font-size: 0.87rem; }
 .alert-success { color: #386745; background: #eaf7eb; }
 .alert-error { color: #94384e; background: #fff0f2; }
+.admin-page, .records-page, .form-page {
+    background-color: #efd9ae;
+    background-image: linear-gradient(rgba(255, 245, 212, 0.25), rgba(255, 245, 212, 0.25)), url("/images/parchment-paper.png");
+    background-position: center, center top;
+    background-repeat: no-repeat, no-repeat;
+    background-size: auto, cover;
+    background-attachment: scroll, fixed;
+}
+.admin-page-content, .records-page-content, .contribution-page { width: min(1040px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 72px; }
+.page-heading .button { margin-top: 22px; }
+.table-shell { overflow-x: auto; border: 1px solid rgba(131, 96, 59, 0.28); border-radius: 18px; background: rgba(255, 252, 246, 0.82); box-shadow: var(--shadow); }
+.account-table { width: 100%; border-collapse: collapse; min-width: 650px; }
+.account-table th, .account-table td { padding: 16px 18px; border-bottom: 1px solid rgba(131, 96, 59, 0.2); text-align: left; vertical-align: middle; }
+.account-table th { color: #68483a; background: rgba(235, 213, 176, 0.66); font-size: 0.77rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.account-table tr:last-child td { border-bottom: 0; }
+.account-table td strong, .account-table td .muted { display: block; }
+.account-table .tag + .tag { margin-left: 5px; }
+.table-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.table-actions form { margin: 0; }
+.role-fieldset { display: grid; gap: 9px; text-align: left; }
+.role-fieldset label { display: flex; align-items: center; gap: 8px; color: var(--plum-soft); font-size: 0.9rem; }
+.role-fieldset input { width: auto !important; }
+.records-section { margin-top: 45px; }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.section-title h2 { margin: 0; font-family: var(--serif); font-size: 2rem; letter-spacing: -0.04em; }
+.section-title a { color: var(--rose-deep); font-size: 0.86rem; font-weight: 700; text-decoration: none; }
+.section-title a:hover { text-decoration: underline; }
+.note-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.note-card { display: grid; gap: 12px; padding: 22px; border: 1px solid rgba(131, 96, 59, 0.24); border-radius: 18px; background: rgba(255, 252, 246, 0.84); box-shadow: 0 8px 24px rgba(91, 46, 64, 0.04); }
+.note-card > p:not(.section-kicker) { margin: 0; color: var(--plum-soft); white-space: pre-wrap; }
+.note-card .section-kicker { margin: 0; color: var(--rose-deep); }
+.contribution-page { width: min(820px, calc(100% - 40px)); }
+.contribution-page > h1 { margin: 0; font-family: var(--serif); font-size: clamp(2.25rem, 5vw, 3.6rem); letter-spacing: -0.05em; }
+.contribution-page > p:not(.section-kicker) { max-width: 660px; color: var(--plum-soft); }
+.contribution-form { padding: clamp(23px, 4vw, 40px); margin-top: 28px; border: 1px solid rgba(131, 96, 59, 0.25); border-radius: 23px; background: rgba(255, 252, 246, 0.86); box-shadow: var(--shadow); }
+.contribution-form .button { margin-top: 25px; }
 
 @media (max-width: 920px) {
     .catalogue-results .herb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -320,6 +356,8 @@ fieldset legend { padding: 0 6px; }
     .recipe-card { grid-template-columns: auto minmax(0, 1fr); }
     .recipe-meta { grid-column: 1 / -1; }
     .footer-content { align-items: start; flex-direction: column; gap: 8px; }
+    .admin-page-content, .records-page-content, .contribution-page { width: min(100% - 28px, 1040px); }
+    .note-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 410px) {

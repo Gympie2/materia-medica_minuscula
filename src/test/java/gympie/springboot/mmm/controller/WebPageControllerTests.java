@@ -2,18 +2,25 @@ package gympie.springboot.mmm.controller;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 import gympie.springboot.mmm.dto.HerbResponse;
+import gympie.springboot.mmm.dto.NoteResponse;
+import gympie.springboot.mmm.dto.UserAccountResponse;
 import gympie.springboot.mmm.entity.PlantType;
 import gympie.springboot.mmm.entity.HerbCategory;
+import gympie.springboot.mmm.entity.Role;
 import gympie.springboot.mmm.service.HerbService;
+import gympie.springboot.mmm.service.NoteService;
 import gympie.springboot.mmm.service.RegistrationService;
 import gympie.springboot.mmm.service.RecipeService;
 import gympie.springboot.mmm.service.UseCaseService;
+import gympie.springboot.mmm.service.UserManagementService;
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -36,6 +43,10 @@ class WebPageControllerTests {
     private RecipeService recipeService;
     @MockitoBean
     private RegistrationService registrationService;
+    @MockitoBean
+    private UserManagementService userManagementService;
+    @MockitoBean
+    private NoteService noteService;
 
     @Test
     void rendersSearchableHerbCatalogue() throws Exception {
@@ -94,6 +105,32 @@ class WebPageControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(view().name("profile"))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Hello,")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("garden-reader")));
+    }
+
+    @Test
+    @WithMockUser(username = "garden-reader")
+    void rendersPrivateRecordWorkspace() throws Exception {
+        when(recipeService.findMine("garden-reader")).thenReturn(List.of());
+        when(noteService.findMine("garden-reader")).thenReturn(List.of(new NoteResponse(1L, 2L, "Lavender", "Check source.", java.time.Instant.now())));
+
+        mockMvc.perform(get("/my-records").with(user("garden-reader")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("records/list"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("My remedy records")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Lavender")));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = {"ADMIN", "USER"})
+    void rendersAccountManagementTable() throws Exception {
+        when(userManagementService.findAll()).thenReturn(List.of(
+                new UserAccountResponse(1L, "garden-reader", "Garden Reader", "reader@example.test", Set.of(Role.USER))));
+
+        mockMvc.perform(get("/admin/users"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/users/list"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Account garden")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("garden-reader")));
     }
 

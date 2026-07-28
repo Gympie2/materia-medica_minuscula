@@ -31,7 +31,7 @@ public class CatalogueExpansionInitializer {
 
     /*
      * These file names come from Wikidata's image property and resolve through Commons'
-     * stable Special:FilePath redirect. Keeping them here gives the catalogue a real
+     * stable Special:FilePath redirect. Keeping them here gives the catalogue an actual
      * image and a traceable file page without depending on an uncredited photo service.
      */
     private static final Map<String, PlantImage> NEW_HERB_IMAGES = Map.ofEntries(
@@ -79,8 +79,8 @@ public class CatalogueExpansionInitializer {
 
     @Bean
     @Order(2)
-    CommandLineRunner expandCatalogue(HerbRepository herbs, UseCaseRepository useCases,
-                                      PlatformTransactionManager transactionManager) {
+    CommandLineRunner expandCatalogue(HerbRepository herbs, UseCaseRepository useCases, PlatformTransactionManager transactionManager) {
+
         return arguments -> new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
             herbs.findAll().stream().filter(herb -> !herb.hasCategory()).forEach(herb -> herb.setCategory(HerbCategory.REMEDIAL));
             herbs.flush();
@@ -210,12 +210,12 @@ public class CatalogueExpansionInitializer {
     private static void ensureHerb(HerbRepository repository, String commonName, String scientificName, PlantType type,
                                    HerbCategory category, String description, String safety, String source,
                                    Set<UseCase> useCases) {
+
         Herb herb = repository.findByCommonNameIgnoreCase(commonName)
-                .orElseGet(() -> new Herb(commonName, scientificName, type, category, description, safety,
-                        null, null, null, source));
-        herb.update(commonName, scientificName, type, category, description, safety,
-                herb.getImageUrl(), herb.getImageCredit(), herb.getImageCreditUrl(), source);
+                .orElseGet(() -> new Herb(commonName, scientificName, type, category, description, safety,null, null, null, source));
+        herb.update(commonName, scientificName, type, category, description, safety, herb.getImageUrl(), herb.getImageCredit(), herb.getImageCreditUrl(), source);
         PlantImage image = NEW_HERB_IMAGES.get(scientificName);
+
         if (image != null && (herb.getImageUrl() == null || herb.getImageUrl().isBlank())) {
             herb.updateImageAttribution(image.url(), image.credit(), image.creditUrl());
         }

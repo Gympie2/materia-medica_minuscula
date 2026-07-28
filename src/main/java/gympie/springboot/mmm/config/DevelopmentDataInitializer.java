@@ -156,8 +156,7 @@ public class DevelopmentDataInitializer {
     private static void saveHerb(HerbRepository herbs, String commonName, String scientificName, PlantType plantType,
                                  String description, String safetySummary, String primarySourceUrl,
                                  Set<UseCase> useCases) {
-        Herb herb = new Herb(commonName, scientificName, plantType, description, safetySummary,
-                null, null, null, primarySourceUrl);
+        Herb herb = new Herb(commonName, scientificName, plantType, description, safetySummary,null, null, null, primarySourceUrl);
         herb.replaceUseCases(useCases);
         herbs.save(herb);
     }

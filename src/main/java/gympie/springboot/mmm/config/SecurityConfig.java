@@ -28,6 +28,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/herbs/**", "/api/use-cases/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/herbs/**", "/api/use-cases/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/herbs/**", "/api/use-cases/**").hasRole("ADMIN")
+                        .requestMatchers("/api/users/**").hasRole("ADMIN")
                         .requestMatchers("/api/recipes/**", "/api/notes/**").authenticated()
                         .anyRequest().authenticated())
                 .formLogin(login -> login.loginPage("/login").defaultSuccessUrl("/", true).permitAll())

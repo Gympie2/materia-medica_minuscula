@@ -4,6 +4,8 @@ import gympie.springboot.mmm.dto.HerbResponse;
 import gympie.springboot.mmm.dto.NoteResponse;
 import gympie.springboot.mmm.dto.RecipeResponse;
 import gympie.springboot.mmm.dto.UseCaseResponse;
+import gympie.springboot.mmm.dto.UserAccountResponse;
+import gympie.springboot.mmm.entity.AppUser;
 import gympie.springboot.mmm.entity.Herb;
 import gympie.springboot.mmm.entity.PersonalNote;
 import gympie.springboot.mmm.entity.RemedyRecipe;
@@ -44,5 +46,10 @@ public final class CatalogMapper {
     public static NoteResponse toResponse(PersonalNote note) {
         return new NoteResponse(note.getId(), note.getHerb().getId(), note.getHerb().getCommonName(),
                 note.getContent(), note.getCreatedAt());
+    }
+
+    public static UserAccountResponse toResponse(AppUser user) {
+        return new UserAccountResponse(user.getId(), user.getUsername(), user.getDisplayName(), user.getEmail(),
+                java.util.Set.copyOf(user.getRoles()));
     }
 }
