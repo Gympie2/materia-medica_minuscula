@@ -19,9 +19,11 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/login", "/error", "/css/**", "/h2-console/**").permitAll()
+                        .requestMatchers("/", "/login", "/signup", "/sources", "/error", "/css/**", "/images/**", "/h2-console/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/herbs/**", "/remedies/**", "/api/herbs/**",
                                 "/api/use-cases/**", "/api/recipes/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/admin/herbs/new").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/admin/herbs").authenticated()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/herbs/**", "/api/use-cases/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/herbs/**", "/api/use-cases/**").hasRole("ADMIN")

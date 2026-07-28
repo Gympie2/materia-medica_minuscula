@@ -4,31 +4,16 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Herb catalogue · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}">
 </head>
-<body>
-<header class="site-header"><a class="brand" th:href="@{/}">Materia Medica</a><nav><a th:href="@{/remedies}">Remedy records</a><a th:href="@{/login}">Log in</a></nav></header>
-<main>
-    <div class="page-heading"><div><p class="eyebrow">Searchable catalogue</p><h1>Herbs</h1></div><a class="button" th:href="@{/admin/herbs/new}">Add herb</a></div>
-    <form class="filters" method="get" th:action="@{/herbs}">
-        <label for="search">Search by plant, effect, organ, or reported use</label>
-        <input id="search" type="search" name="search" th:value="${search}" placeholder="e.g. skin, digestive, ginger">
-        <label for="plantType">Plant type</label>
-        <select id="plantType" name="plantType"><option value="">All types</option><option th:each="type : ${plantTypes}" th:value="${type}" th:text="${type}" th:selected="${type == selectedPlantType}"></option></select>
-        <button type="submit">Search</button>
-    </form>
-    <p class="result-count" th:text="${#lists.size(herbs) + ' result(s)'}">0 result(s)</p>
-    <div class="table-wrap">
-        <table>
-            <thead><tr><th>Herb</th><th>Scientific name</th><th>Type</th><th>Reported uses / organs</th><th></th></tr></thead>
-            <tbody>
-            <tr th:each="herb : ${herbs}">
-                <td th:text="${herb.commonName}">Chamomile</td><td><em th:text="${herb.scientificName}">Matricaria chamomilla</em></td><td th:text="${herb.plantType}">HERB</td>
-                <td><span class="tag" th:each="useCase : ${herb.useCases}" th:text="${useCase.effect}">calming</span></td>
-                <td><a th:href="@{/herbs/{id}(id=${herb.id})}">View</a></td>
-            </tr>
-            <tr th:if="${#lists.isEmpty(herbs)}"><td colspan="5">No herbs match this search yet.</td></tr>
-            </tbody>
-        </table>
-    </div>
+<body class="site-page catalogue-page">
+<header class="topbar"><a class="brand-lockup" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a><nav><a class="active" th:href="@{/herbs}">Explore herbs</a><a th:href="@{/remedies}">Remedies</a><a th:href="@{/sources}">Sources &amp; credits</a><a class="login-link" th:if="${currentUsername == null}" th:href="@{/login}">Log in</a><a class="profile-link" th:if="${currentUsername != null}" th:href="@{/profile}"><span>◦</span> Profile</a></nav></header>
+<main class="catalogue-content">
+    <section class="catalogue-hero"><p class="section-kicker">The herb garden</p><h1>Meet the plants.</h1><p>Search by name, sickness, organ, effect, or traditional use. Every result leads to safety notes and source context.</p></section>
+    <section class="catalogue-toolbar">
+        <form class="search-form" method="get" th:action="@{/herbs}"><label class="sr-only" for="search">Search the catalogue</label><input id="search" type="search" name="search" th:value="${search}" placeholder="Search by name, sickness, organ, or use…"><input type="hidden" name="plantType" th:value="${selectedPlantType}"><input type="hidden" name="category" th:value="${selectedCategory}"><button class="button button-berry" type="submit">Search</button></form>
+        <div class="filter-row" aria-label="Catalogue categories"><span class="filter-label" aria-hidden="true">⌁</span><a class="filter-pill" th:classappend="${selectedCategory == null ? ' active' : ''}" th:href="@{/herbs}">All</a><a class="filter-pill" th:each="category : ${herbCategories}" th:classappend="${category == selectedCategory ? ' active' : ''}" th:href="@{/herbs(category=${category})}" th:text="${category.label}">Common plants</a><label class="sr-only" for="plantType">Filter by plant type</label><select class="filter-select" id="plantType" name="plantType" form="catalogue-filter" onchange="this.form.submit()"><option value="">All plant types</option><option th:each="type : ${plantTypes}" th:value="${type}" th:text="${type}" th:selected="${type == selectedPlantType}"></option></select></div>
+        <form id="catalogue-filter" method="get" th:action="@{/herbs}"><input type="hidden" name="search" th:value="${search}"><input type="hidden" name="category" th:value="${selectedCategory}"></form>
+    </section>
+    <section class="catalogue-results"><div class="results-heading"><p th:text="${#lists.size(herbs) + ' herb(s) found'}">0 herbs found</p><a class="text-link" th:href="@{/admin/herbs/new}">+ Contribute an herb</a></div><p class="catalogue-note">Categories are browsing labels, not conservation assessments or safety approval.</p><div class="herb-grid"><article class="herb-card" th:each="herb : ${herbs}"><a class="herb-image-wrap" th:href="@{/herbs/{id}(id=${herb.id})}"><img th:if="${herb.imageUrl != null}" th:src="${herb.imageUrl}" th:alt="${herb.commonName + ' plant'}" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.classList.remove('image-fallback--hidden');"><span class="image-fallback" th:classappend="${herb.imageUrl != null ? ' image-fallback--hidden' : ''}">✦</span><span class="card-tag category-tag" th:text="${herb.category.label}">Remedial context</span></a><div class="herb-card-body"><h3 th:text="${herb.commonName}">Chamomile</h3><p class="scientific-name" th:text="${herb.scientificName}">Matricaria chamomilla</p><div class="card-organs"><span class="organ-tag" th:each="useCase : ${herb.useCases}" th:text="${useCase.effect}">calming</span></div><a class="card-link" th:href="@{/herbs/{id}(id=${herb.id})}">Explore plant <span>→</span></a></div></article></div><div class="empty-state" th:if="${#lists.isEmpty(herbs)}"><span>⌁</span><h2>No herbs found yet.</h2><p>Try a broader word, or explore one of the suggested search ideas above.</p></div></section>
 </main>
 </body>
 </html>

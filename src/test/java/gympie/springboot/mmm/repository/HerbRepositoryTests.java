@@ -24,7 +24,7 @@ class HerbRepositoryTests {
         UseCase skinCare = useCaseRepository.save(new UseCase("Skin care", "soothing", "Reported topical use.",
                 Set.of("Skin"), EvidenceLevel.TRADITIONAL_USE, "https://example.test/source"));
         Herb calendula = new Herb("Calendula", "Calendula officinalis", PlantType.HERB, "A flowering plant.",
-                "Check safety.", null, "https://example.test/source");
+                "Check safety.", null, null, null, "https://example.test/source");
         calendula.replaceUseCases(Set.of(skinCare));
         herbRepository.saveAndFlush(calendula);
 

@@ -3,39 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Materia Medica</title>
+    <title>Materia Medica · Herb garden</title>
     <link rel="stylesheet" th:href="@{/css/application.css}">
 </head>
-<body>
-<header class="site-header">
-    <a class="brand" th:href="@{/}">Materia Medica</a>
-    <nav aria-label="Main navigation">
-        <a th:href="@{/herbs}">Herb catalogue</a>
-        <a th:href="@{/remedies}">Remedy records</a>
-        <a th:href="@{/admin/herbs/new}">Manage catalogue</a>
-        <a th:href="@{/login}">Log in</a>
-    </nav>
+<body class="site-page home-page">
+<header class="topbar">
+    <a class="brand-lockup" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a>
+    <nav aria-label="Main navigation"><a th:href="@{/herbs}">Explore herbs</a><a th:href="@{/remedies}">Remedies</a><a th:href="@{/sources}">Sources &amp; credits</a><a class="login-link" th:if="${currentUsername == null}" th:href="@{/login}">Log in</a><a class="profile-link" th:if="${currentUsername != null}" th:href="@{/profile}"><span>◦</span> Profile</a></nav>
 </header>
-<main>
-    <section class="hero">
-        <p class="eyebrow">Personal herbal reference</p>
-        <h1>Know the plant. Keep the source. Respect the caution.</h1>
-        <p>Search a growing catalogue of herbs, reported uses, organ systems, remedy records, and safety notes.</p>
-        <div class="actions">
-            <a class="button" th:href="@{/herbs}">Browse herbs</a>
-            <a class="button button-secondary" th:href="@{/remedies}">View remedies</a>
+<section class="rose-hero">
+    <div class="hero-content">
+        <div class="hero-logo-frame"><img th:src="@{/images/mmm-logo.png}" alt="Materia Medica MMM mark"></div>
+        <p class="hero-kicker">Knowledge to create harms no one</p>
+        <h1>A minuscule of herb groundwork</h1>
+        <p class="hero-copy">Learn of herbs with their traditional uses, organ systems, remedy records, safety notes, and sources kept in view.</p>
+        <div class="feature-line"><span>♡ Uses &amp; organs</span><span>✦ Mind &amp; mood</span><span>◌ Safety &amp; sources</span></div>
+        <div class="hero-actions"><a class="button button-light" th:href="@{/herbs}">Browse the garden <span>→</span></a><a class="button button-ghost" th:href="@{/sources}">How I source information</a></div>
+    </div>
+</section>
+<main class="home-content">
+    <section class="catalogue-intro">
+        <div><h2>Find the plant behind the practice.</h2><p>Search by name, effect, organ, or reported use—then follow every entry back to the source that supports it.</p></div>
+        <a class="button button-berry" th:href="@{/herbs}">Search herbs</a>
+    </section>
+    <section class="home-stats" aria-label="Catalogue summary"><div class="home-stat"><strong th:text="${herbCount}">0</strong><span>herbs in the catalogue</span></div><div class="home-stat"><strong th:text="${recipeCount}">0</strong><span>remedy records saved</span></div><div class="home-stat"><strong>Every entry</strong><span>has safety and source space</span></div></section>
+    <section class="featured-section">
+        <div class="section-heading"><div><p class="section-kicker">A few plants to begin</p><h2>Featured in the garden</h2></div><a class="text-link" th:href="@{/herbs}">View all herbs →</a></div>
+        <div class="herb-grid featured-grid">
+            <article class="herb-card" th:each="herb : ${featuredHerbs}">
+                <a class="herb-image-wrap" th:href="@{/herbs/{id}(id=${herb.id})}"><img th:if="${herb.imageUrl != null}" th:src="${herb.imageUrl}" th:alt="${herb.commonName + ' plant'}"><span class="image-fallback" th:unless="${herb.imageUrl != null}">✦</span><span class="card-tag" th:if="${!#lists.isEmpty(herb.useCases)}" th:text="${herb.useCases[0].effect}">calming</span></a>
+                <div class="herb-card-body"><h3 th:text="${herb.commonName}">Chamomile</h3><p class="scientific-name" th:text="${herb.scientificName}">Matricaria chamomilla</p><a class="card-link" th:href="@{/herbs/{id}(id=${herb.id})}">Open profile <span>→</span></a></div>
+            </article>
         </div>
     </section>
-    <section class="stats" aria-label="Catalogue summary">
-        <div><strong th:text="${herbCount}">0</strong><span>herbs recorded</span></div>
-        <div><strong th:text="${recipeCount}">0</strong><span>remedy records</span></div>
-        <div><strong>Source-first</strong><span>evidence and cautions shown</span></div>
-    </section>
-    <section class="notice">
-        <h2>Important safety note</h2>
-        <p>This catalogue is educational. It does not diagnose, treat, cure, or replace advice from a qualified health professional. Review interactions, allergies, pregnancy considerations, and source-specific cautions before using any herb.</p>
-    </section>
+    <section class="safety-banner"><div class="safety-icon">!</div><div><h2>Plant knowledge deserves care.</h2><p>This catalogue is educational, not individual medical advice. Check interactions, allergies, pregnancy considerations, and the source-specific safety notes before using any herb.</p></div><a class="text-link" th:href="@{/sources}">Read our source policy →</a></section>
 </main>
-<footer>Materia Medica · source-attributed personal catalogue</footer>
+<footer class="site-footer"><div class="footer-content"><div><a class="footer-brand" th:href="@{/}">Materia Medica</a><p>A source-attributed herb catalogue made for slower, safer learning.</p></div><div class="footer-links"><a th:href="@{/herbs}">Herbs</a><a th:href="@{/remedies}">Remedies</a><a th:href="@{/sources}">Sources &amp; credits</a></div></div></footer>
 </body>
 </html>

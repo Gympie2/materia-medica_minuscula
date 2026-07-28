@@ -29,22 +29,25 @@ These credentials exist only to demonstrate authentication and authorization. Re
 | Security | BCrypt passwords, form login/logout, `ADMIN`/`USER` roles, owner checks |
 | Three related entities | `Herb` ↔ `UseCase`, `RemedyRecipe` ↔ `Herb`, recipes/notes → `AppUser` |
 | JPA + Hibernate | Spring Data repositories, entity mappings, custom catalogue search JPQL query |
-| Database | H2 in-memory database with automatically updated schema |
+| Database | Local file-backed H2 database with automatically updated schema |
 | Testing | Unit/service, repository/JPA, controller/API, and application-context tests |
-| Web interface | Thymeleaf dashboard, navigation, login, admin form, validation messages, tables, and search/filter |
+| Web interface | Thymeleaf dashboard, navigation, sign-up/login, community herb-contribution form, validation messages, tables, and search/filter |
 | Exceptions and validation | REST exception advice, friendly HTML errors, Bean Validation DTOs/forms |
 
 ## Main routes
 
+- `GET /` — editorial herb-garden landing page
+- `GET` / `POST /signup` — create a personal `USER` account
 - `GET /herbs?search=skin&plantType=HERB` — searchable, filterable catalogue UI
 - `GET /remedies` — public remedy-record UI
+- `GET /sources` — source policy, recommended catalogue sources, and image-credit practice
 - `GET /api/herbs`, `/api/use-cases`, `/api/recipes` — public read API
 - `POST`, `PUT`, `DELETE /api/herbs/**` and `/api/use-cases/**` — admin only
 - `POST`, `PUT`, `DELETE /api/recipes/**` and `/api/notes/**` — authenticated; users can edit only their own records
 
 ## Data model and sourcing policy
 
-Each use case records an effect, affected organs, an evidence level, and a source URL. Each herb and remedy record also supports a source link and safety notes. This makes it possible to import the planned 500-plant catalogue while retaining provenance.
+Each use case records an effect, affected organs, an evidence level, and a source URL. Each herb and remedy record also supports a source link and safety notes. Herb profiles additionally store an image URL, credit line, and direct original-image URL. This makes it possible to import the planned 500-plant catalogue while retaining provenance.
 
 The source field must be completed for every imported item. Use names, descriptions, and claims only in a way allowed by the source licence/terms. In particular, the Useful Tropical Plants database is CC BY-NC-SA, so any copied material must be attributed and should not be used in a commercial project. Keep any condition-related entry as a reported or traditional use with evidence context; do not represent it as a diagnosis, treatment, or personalised dosage recommendation.
 
@@ -64,4 +67,4 @@ Code is grouped by `config`, `controller`, `dto`, `entity`, `exception`, `mapper
 
 ## Next data-import step
 
-Once you provide the 500-plant list, import it in batches with: common name, scientific name, plant type, a concise original description, source URL, safety summary, related use cases, organs, and evidence level. Recipes should retain preparation details and safety/source information separately from the plant profile.
+Once you provide the 500-plant list, import it in batches with: common name, scientific name, plant type, a concise original description, source URL, safety summary, related use cases, organs, evidence level, image URL, image credit, and image credit page URL. Recipes should retain preparation details and safety/source information separately from the plant profile.

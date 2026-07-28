@@ -2,6 +2,7 @@ package gympie.springboot.mmm.repository;
 
 import gympie.springboot.mmm.entity.Herb;
 import gympie.springboot.mmm.entity.PlantType;
+import gympie.springboot.mmm.entity.HerbCategory;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -26,4 +27,8 @@ public interface HerbRepository extends JpaRepository<Herb, Long> {
     List<Herb> searchCatalog(@Param("query") String query);
 
     List<Herb> findByPlantTypeOrderByCommonNameAsc(PlantType plantType);
+
+    List<Herb> findByCategoryOrderByCommonNameAsc(HerbCategory category);
+
+    List<Herb> findByPlantTypeAndCategoryOrderByCommonNameAsc(PlantType plantType, HerbCategory category);
 }

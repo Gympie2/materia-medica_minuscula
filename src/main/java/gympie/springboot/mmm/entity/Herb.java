@@ -33,6 +33,10 @@ public class Herb {
     @Column(nullable = false, length = 30)
     private PlantType plantType;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 30)
+    private HerbCategory category = HerbCategory.REMEDIAL;
+
     @Column(nullable = false, length = 3000)
     private String description;
 
@@ -41,6 +45,12 @@ public class Herb {
 
     @Column(length = 2048)
     private String imageUrl;
+
+    @Column(length = 500)
+    private String imageCredit;
+
+    @Column(length = 2048)
+    private String imageCreditUrl;
 
     @Column(length = 2048)
     private String primarySourceUrl;
@@ -61,13 +71,24 @@ public class Herb {
     }
 
     public Herb(String commonName, String scientificName, PlantType plantType, String description,
-                String safetySummary, String imageUrl, String primarySourceUrl) {
+                String safetySummary, String imageUrl, String imageCredit, String imageCreditUrl,
+                String primarySourceUrl) {
+        this(commonName, scientificName, plantType, HerbCategory.REMEDIAL, description, safetySummary, imageUrl,
+                imageCredit, imageCreditUrl, primarySourceUrl);
+    }
+
+    public Herb(String commonName, String scientificName, PlantType plantType, HerbCategory category,
+                String description, String safetySummary, String imageUrl, String imageCredit, String imageCreditUrl,
+                String primarySourceUrl) {
         this.commonName = commonName;
         this.scientificName = scientificName;
         this.plantType = plantType;
+        this.category = category == null ? HerbCategory.REMEDIAL : category;
         this.description = description;
         this.safetySummary = safetySummary;
         this.imageUrl = imageUrl;
+        this.imageCredit = imageCredit;
+        this.imageCreditUrl = imageCreditUrl;
         this.primarySourceUrl = primarySourceUrl;
     }
 
@@ -75,22 +96,47 @@ public class Herb {
     public String getCommonName() { return commonName; }
     public String getScientificName() { return scientificName; }
     public PlantType getPlantType() { return plantType; }
+    public HerbCategory getCategory() { return category == null ? HerbCategory.REMEDIAL : category; }
+    public boolean hasCategory() { return category != null; }
     public String getDescription() { return description; }
     public String getSafetySummary() { return safetySummary; }
     public String getImageUrl() { return imageUrl; }
+    public String getImageCredit() { return imageCredit; }
+    public String getImageCreditUrl() { return imageCreditUrl; }
     public String getPrimarySourceUrl() { return primarySourceUrl; }
     public Set<UseCase> getUseCases() { return useCases; }
     public Set<RemedyRecipe> getRecipes() { return recipes; }
 
     public void update(String commonName, String scientificName, PlantType plantType, String description,
-                       String safetySummary, String imageUrl, String primarySourceUrl) {
+                       String safetySummary, String imageUrl, String imageCredit, String imageCreditUrl,
+                       String primarySourceUrl) {
+        update(commonName, scientificName, plantType, HerbCategory.REMEDIAL, description, safetySummary, imageUrl,
+                imageCredit, imageCreditUrl, primarySourceUrl);
+    }
+
+    public void update(String commonName, String scientificName, PlantType plantType, HerbCategory category,
+                       String description, String safetySummary, String imageUrl, String imageCredit,
+                       String imageCreditUrl, String primarySourceUrl) {
         this.commonName = commonName;
         this.scientificName = scientificName;
         this.plantType = plantType;
+        this.category = category == null ? HerbCategory.REMEDIAL : category;
         this.description = description;
         this.safetySummary = safetySummary;
         this.imageUrl = imageUrl;
+        this.imageCredit = imageCredit;
+        this.imageCreditUrl = imageCreditUrl;
         this.primarySourceUrl = primarySourceUrl;
+    }
+
+    public void setCategory(HerbCategory category) {
+        this.category = category == null ? HerbCategory.REMEDIAL : category;
+    }
+
+    public void updateImageAttribution(String imageUrl, String imageCredit, String imageCreditUrl) {
+        this.imageUrl = imageUrl;
+        this.imageCredit = imageCredit;
+        this.imageCreditUrl = imageCreditUrl;
     }
 
     public void replaceUseCases(Set<UseCase> newUseCases) {

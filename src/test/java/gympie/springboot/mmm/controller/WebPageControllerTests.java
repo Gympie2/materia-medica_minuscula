@@ -8,7 +8,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import gympie.springboot.mmm.dto.HerbResponse;
 import gympie.springboot.mmm.entity.PlantType;
+import gympie.springboot.mmm.entity.HerbCategory;
 import gympie.springboot.mmm.service.HerbService;
+import gympie.springboot.mmm.service.RegistrationService;
 import gympie.springboot.mmm.service.RecipeService;
 import gympie.springboot.mmm.service.UseCaseService;
 import java.util.List;
@@ -16,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -31,16 +34,83 @@ class WebPageControllerTests {
     private UseCaseService useCaseService;
     @MockitoBean
     private RecipeService recipeService;
+    @MockitoBean
+    private RegistrationService registrationService;
 
     @Test
     void rendersSearchableHerbCatalogue() throws Exception {
-        HerbResponse herb = new HerbResponse(1L, "Calendula", "Calendula officinalis", PlantType.HERB,
-                "A flowering plant.", "Check safety.", null, "https://example.test/source", List.of());
-        when(herbService.findAll("skin", null)).thenReturn(List.of(herb));
+        HerbResponse herb = new HerbResponse(1L, "Calendula", "Calendula officinalis", PlantType.HERB, HerbCategory.REMEDIAL,
+                "A flowering plant.", "Check safety.", null, null, null, "https://example.test/source", List.of());
+        when(herbService.findAll("skin", null, null)).thenReturn(List.of(herb));
 
         mockMvc.perform(get("/herbs").queryParam("search", "skin"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("herbs/list"))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Calendula")));
+    }
+
+    @Test
+    void rendersSourceAndCreditLedger() throws Exception {
+        mockMvc.perform(get("/sources"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("sources"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Where thousands of plants can be read about")));
+    }
+
+    @Test
+    void rendersHomeAndHerbProfileWithImageCredit() throws Exception {
+        HerbResponse herb = new HerbResponse(1L, "Calendula", "Calendula officinalis", PlantType.HERB, HerbCategory.REMEDIAL,
+                "A flowering plant.", "Check safety.", "https://example.test/calendula.jpg",
+                "Example creator · CC0", "https://example.test/image-credit", "https://example.test/source", List.of());
+        when(herbService.findAll(null, null, null)).thenReturn(List.of(herb));
+        when(recipeService.findAll()).thenReturn(List.of());
+        when(herbService.findById(1L)).thenReturn(herb);
+
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("home"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("A minuscule of herb groundwork")));
+
+        mockMvc.perform(get("/herbs/1"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("herbs/detail"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Example creator")));
+    }
+
+    @Test
+    void rendersRemedyPage() throws Exception {
+        when(recipeService.findAll()).thenReturn(List.of());
+
+        mockMvc.perform(get("/remedies"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("remedies/list"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Remedies, held with care")));
+    }
+
+    @Test
+    @WithMockUser(username = "garden-reader")
+    void rendersSimpleProfileForSignedInReader() throws Exception {
+        mockMvc.perform(get("/profile"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("profile"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Hello,")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("garden-reader")));
+    }
+
+    @Test
+    void rendersAndSubmitsSignupForm() throws Exception {
+        mockMvc.perform(get("/signup"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("signup"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Create account")));
+
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/signup")
+                        .param("displayName", "Garden Reader")
+                        .param("username", "garden-reader")
+                        .param("email", "reader@example.test")
+                        .param("password", "a-safe-password")
+                        .param("confirmPassword", "a-safe-password"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl("/login?registered"));
     }
 }

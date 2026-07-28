@@ -26,8 +26,9 @@ public final class CatalogMapper {
                 .sorted(Comparator.comparing(UseCase::getName))
                 .map(CatalogMapper::toResponse)
                 .toList();
-        return new HerbResponse(herb.getId(), herb.getCommonName(), herb.getScientificName(), herb.getPlantType(),
-                herb.getDescription(), herb.getSafetySummary(), herb.getImageUrl(), herb.getPrimarySourceUrl(), useCases);
+        return new HerbResponse(herb.getId(), herb.getCommonName(), herb.getScientificName(), herb.getPlantType(), herb.getCategory(),
+                herb.getDescription(), herb.getSafetySummary(), herb.getImageUrl(), herb.getImageCredit(),
+                herb.getImageCreditUrl(), herb.getPrimarySourceUrl(), useCases);
     }
 
     public static RecipeResponse toResponse(RemedyRecipe recipe) {

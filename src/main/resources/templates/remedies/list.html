@@ -1,15 +1,8 @@
 <!doctype html>
 <html lang="en" xmlns:th="https://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Remedy records · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}">
-</head>
-<body>
-<header class="site-header"><a class="brand" th:href="@{/}">Materia Medica</a><nav><a th:href="@{/herbs}">Herb catalogue</a><a th:href="@{/login}">Log in</a></nav></header>
-<main><div class="page-heading"><div><p class="eyebrow">Preparation records</p><h1>Remedies</h1></div></div>
-    <section class="notice"><p>These are source-attributed preparation records, not individual medical advice. Check safety notes before considering a preparation.</p></section>
-    <article class="recipe-card" th:each="recipe : ${recipes}"><h2 th:text="${recipe.title}">Recipe</h2><p th:text="${recipe.summary}">Summary</p><p><strong>Herbs:</strong> <span th:each="herb, stat : ${recipe.herbs}"><span th:text="${herb.commonName}">Herb</span><span th:if="${!stat.last}">, </span></span></p><p><strong>Safety:</strong> <span th:text="${recipe.safetyNotes}">Safety</span></p><a th:if="${recipe.sourceUrl != null}" th:href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer">Source</a></article>
-    <p th:if="${#lists.isEmpty(recipes)}">No remedy records have been saved yet.</p>
-</main>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Remedy records · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}"></head>
+<body class="site-page remedies-shell">
+<header class="topbar"><a class="brand-lockup" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a><nav><a th:href="@{/herbs}">Explore herbs</a><a class="active" th:href="@{/remedies}">Remedies</a><a th:href="@{/sources}">Sources &amp; credits</a><a class="login-link" th:if="${currentUsername == null}" th:href="@{/login}">Log in</a><a class="profile-link" th:if="${currentUsername != null}" th:href="@{/profile}"><span>◦</span> Profile</a></nav></header>
+<main class="remedy-page"><section class="catalogue-hero compact"><p class="section-kicker">Preparation records</p><h1>Remedies, held with care.</h1><p>Keep notes about ingredients, preparation, safety, and sources together—without confusing a personal record with medical guidance.</p></section><section class="safety-banner slim"><div class="safety-icon">!</div><div><h2>Read the safety note first.</h2><p>These records are educational and source-attributed; they are never individual dosage advice.</p></div></section><section class="recipe-list"><article class="recipe-card" th:each="recipe : ${recipes}"><div class="recipe-icon">✦</div><div><p class="section-kicker">Preparation record</p><h2 th:text="${recipe.title}">Recipe</h2><p th:text="${recipe.summary}">Summary</p><p class="recipe-herbs"><strong>Included plants</strong><span th:each="herb, stat : ${recipe.herbs}"><span th:text="${herb.commonName}">Herb</span><span th:if="${!stat.last}"> · </span></span></p></div><div class="recipe-meta"><p><strong>Safety</strong><span th:text="${recipe.safetyNotes}">Safety</span></p><a th:if="${recipe.sourceUrl != null}" th:href="${recipe.sourceUrl}" target="_blank" rel="noopener noreferrer">Open source ↗</a></div></article><div class="empty-state" th:if="${#lists.isEmpty(recipes)}"><span>✦</span><h2>No remedy records yet.</h2><p>Log in to add a carefully sourced preparation record.</p></div></section></main>
 </body>
 </html>

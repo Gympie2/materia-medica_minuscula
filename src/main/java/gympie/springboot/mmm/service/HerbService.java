@@ -3,6 +3,7 @@ package gympie.springboot.mmm.service;
 import gympie.springboot.mmm.dto.HerbRequest;
 import gympie.springboot.mmm.dto.HerbResponse;
 import gympie.springboot.mmm.entity.Herb;
+import gympie.springboot.mmm.entity.HerbCategory;
 import gympie.springboot.mmm.entity.PlantType;
 import gympie.springboot.mmm.entity.UseCase;
 import gympie.springboot.mmm.exception.ResourceNotFoundException;
@@ -32,12 +33,16 @@ public class HerbService {
         this.personalNoteRepository = personalNoteRepository;
     }
 
-    public List<HerbResponse> findAll(String search, PlantType plantType) {
+    public List<HerbResponse> findAll(String search, PlantType plantType, HerbCategory category) {
         List<Herb> herbs;
         if (search != null && !search.isBlank()) {
             herbs = herbRepository.searchCatalog(search.trim());
+        } else if (plantType != null && category != null) {
+            herbs = herbRepository.findByPlantTypeAndCategoryOrderByCommonNameAsc(plantType, category);
         } else if (plantType != null) {
             herbs = herbRepository.findByPlantTypeOrderByCommonNameAsc(plantType);
+        } else if (category != null) {
+            herbs = herbRepository.findByCategoryOrderByCommonNameAsc(category);
         } else {
             herbs = herbRepository.findAll().stream()
                     .sorted(java.util.Comparator.comparing(Herb::getCommonName))
@@ -52,8 +57,9 @@ public class HerbService {
 
     @Transactional
     public HerbResponse create(HerbRequest request) {
-        Herb herb = new Herb(request.commonName().trim(), request.scientificName().trim(), request.plantType(),
-                request.description().trim(), request.safetySummary(), request.imageUrl(), request.primarySourceUrl());
+        Herb herb = new Herb(request.commonName().trim(), request.scientificName().trim(), request.plantType(), request.category(),
+                request.description().trim(), request.safetySummary(), request.imageUrl(), request.imageCredit(),
+                request.imageCreditUrl(), request.primarySourceUrl());
         herb.replaceUseCases(resolveUseCases(request.useCaseIds()));
         return CatalogMapper.toResponse(herbRepository.save(herb));
     }
@@ -61,8 +67,9 @@ public class HerbService {
     @Transactional
     public HerbResponse update(Long id, HerbRequest request) {
         Herb herb = getHerb(id);
-        herb.update(request.commonName().trim(), request.scientificName().trim(), request.plantType(),
-                request.description().trim(), request.safetySummary(), request.imageUrl(), request.primarySourceUrl());
+        herb.update(request.commonName().trim(), request.scientificName().trim(), request.plantType(), request.category(),
+                request.description().trim(), request.safetySummary(), request.imageUrl(), request.imageCredit(),
+                request.imageCreditUrl(), request.primarySourceUrl());
         herb.replaceUseCases(resolveUseCases(request.useCaseIds()));
         return CatalogMapper.toResponse(herbRepository.save(herb));
     }

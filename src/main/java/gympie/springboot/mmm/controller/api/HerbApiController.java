@@ -3,6 +3,7 @@ package gympie.springboot.mmm.controller.api;
 import gympie.springboot.mmm.dto.HerbRequest;
 import gympie.springboot.mmm.dto.HerbResponse;
 import gympie.springboot.mmm.entity.PlantType;
+import gympie.springboot.mmm.entity.HerbCategory;
 import gympie.springboot.mmm.service.HerbService;
 import jakarta.validation.Valid;
 import java.net.URI;
@@ -30,8 +31,9 @@ public class HerbApiController {
 
     @GetMapping
     public List<HerbResponse> findAll(@RequestParam(required = false) String search,
-                                      @RequestParam(required = false) PlantType plantType) {
-        return herbService.findAll(search, plantType);
+                                      @RequestParam(required = false) PlantType plantType,
+                                      @RequestParam(required = false) HerbCategory category) {
+        return herbService.findAll(search, plantType, category);
     }
 
     @GetMapping("/{id}")

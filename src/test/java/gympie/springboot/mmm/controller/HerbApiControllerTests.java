@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import gympie.springboot.mmm.controller.api.HerbApiController;
 import gympie.springboot.mmm.dto.HerbResponse;
 import gympie.springboot.mmm.entity.PlantType;
+import gympie.springboot.mmm.entity.HerbCategory;
 import gympie.springboot.mmm.service.HerbService;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -28,9 +29,9 @@ class HerbApiControllerTests {
 
     @Test
     void returnsSearchResultsAsJson() throws Exception {
-        HerbResponse herb = new HerbResponse(1L, "Calendula", "Calendula officinalis", PlantType.HERB,
-                "A flowering plant.", "Check safety.", null, "https://example.test/source", List.of());
-        when(herbService.findAll("skin", null)).thenReturn(List.of(herb));
+        HerbResponse herb = new HerbResponse(1L, "Calendula", "Calendula officinalis", PlantType.HERB, HerbCategory.REMEDIAL,
+                "A flowering plant.", "Check safety.", null, null, null, "https://example.test/source", List.of());
+        when(herbService.findAll("skin", null, null)).thenReturn(List.of(herb));
 
         mockMvc.perform(get("/api/herbs").queryParam("search", "skin"))
                 .andExpect(status().isOk())

@@ -4,20 +4,22 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log in · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}">
 </head>
-<body class="narrow-page">
+<body class="narrow-page site-page">
 <main class="auth-card">
-    <a class="brand" th:href="@{/}">Materia Medica</a>
+    <a class="brand-lockup auth-brand" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a>
     <h1>Log in</h1>
     <p>Use an account to save personal remedy records and notes.</p>
     <p class="error-message" th:if="${param.error}">The username or password was not accepted.</p>
     <p class="success-message" th:if="${param.logout}">You have been logged out.</p>
+    <p class="success-message" th:if="${param.registered}">Your account is ready. Please log in.</p>
     <form th:action="@{/login}" method="post">
         <label for="username">Username</label>
         <input id="username" name="username" type="text" autocomplete="username" required autofocus>
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
-        <button type="submit">Log in</button>
+        <button class="button button-berry" type="submit">Log in</button>
     </form>
+    <p class="auth-alternative">New here? <a th:href="@{/signup}">Create an account</a></p>
     <p class="muted">Development accounts are documented in the README and must be changed before deployment.</p>
 </main>
 </body>

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Profile · Materia Medica Minuscula</title><link rel="stylesheet" th:href="@{/css/application.css}"></head>
+<body class="site-page profile-page">
+<header class="topbar"><a class="brand-lockup" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a><nav><a th:href="@{/herbs}">Explore herbs</a><a th:href="@{/remedies}">Remedies</a><a th:href="@{/sources}">Sources &amp; credits</a><a class="profile-link active" th:href="@{/profile}"><span>◦</span> Profile</a></nav></header>
+<main class="profile-page-content"><section class="profile-card"><p class="section-kicker">Your little corner</p><h1>Hello, <span th:text="${currentUsername}">reader</span>.</h1><p>Your account is ready for personal remedy records, notes, and careful herb contributions.</p><div class="profile-actions"><a class="button button-berry" th:href="@{/admin/herbs/new}">Contribute an herb</a><form th:action="@{/logout}" method="post"><button class="button button-secondary" type="submit">Log out</button></form></div></section></main>
+</body>
+</html>

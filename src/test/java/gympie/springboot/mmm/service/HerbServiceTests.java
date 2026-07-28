@@ -28,10 +28,10 @@ class HerbServiceTests {
     @Test
     void searchesByAffectAndMapsResult() {
         Herb herb = new Herb("Ginger", "Zingiber officinale", PlantType.HERB, "A rhizomatous plant.",
-                "Check cautions.", null, "https://example.test/source");
+                "Check cautions.", null, null, null, "https://example.test/source");
         when(herbRepository.searchCatalog("digestive")).thenReturn(List.of(herb));
 
-        var results = herbService.findAll(" digestive ", null);
+        var results = herbService.findAll(" digestive ", null, null);
 
         assertThat(results).singleElement().satisfies(result -> {
             assertThat(result.commonName()).isEqualTo("Ginger");
