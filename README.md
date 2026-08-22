@@ -19,12 +19,7 @@ The default `dev` profile uses an H2 **in-memory** database, as requested in the
 SPRING_PROFILES_ACTIVE=prod ./mvnw spring-boot:run
 ```
 
-Development accounts:
-
-- `admin` / `change-me` — `ADMIN` and `USER`
-- `explorer` / `change-me` — `USER`
-
-These credentials exist only to demonstrate authentication and authorization. Replace them and use environment-managed secrets before deployment.
+The development bootstrap creates the requested administrator account with both `ADMIN` and `USER` roles. The login page accepts either its username or email address, and users can opt in to a 30-day remembered-login cookie on their own device. Use environment-managed credentials before deploying.
 
 ## Assignment checklist
 
@@ -37,7 +32,7 @@ These credentials exist only to demonstrate authentication and authorization. Re
 | JPA + Hibernate | Spring Data repositories, entity mappings, custom catalogue search JPQL query |
 | Database | H2 in-memory development profile and PostgreSQL production profile; both update the schema automatically |
 | Testing | Unit/service, repository/JPA, controller/API, application-context, and security-authorization tests |
-| Web interface | Thymeleaf dashboard, navigation, sign-up/login, account-management table, personal-record forms, validation messages, and search/filter |
+| Web interface | Thymeleaf dashboard, navigation, sign-up/login with optional remembered login, personal-record forms, validation messages, and search/filter |
 | Exceptions and validation | REST exception advice for not-found, forbidden, validation, conflict, and unexpected errors; friendly HTML errors and Bean Validation DTOs/forms |
 
 ## Main routes
@@ -47,7 +42,6 @@ These credentials exist only to demonstrate authentication and authorization. Re
 - `GET /herbs?search=skin&plantType=HERB` — searchable, filterable catalogue UI
 - `GET /remedies` — public remedy-record UI
 - `GET /my-records` — signed-in user's remedy records and notes; includes create, edit, and delete forms
-- `GET /admin/users` — administrator account-management dashboard with a user table and role editor
 - `GET /sources` — source policy, recommended catalogue sources, and image-credit practice
 - `GET /api/herbs`, `/api/use-cases`, `/api/recipes` — public read API
 - `GET`, `POST`, `PUT`, `DELETE /api/users/**` — administrator-only account CRUD API

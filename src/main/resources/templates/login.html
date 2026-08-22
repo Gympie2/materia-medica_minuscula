@@ -4,23 +4,23 @@
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log in · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}">
 </head>
-<body class="narrow-page site-page">
+<body class="narrow-page site-page auth-background">
 <main class="auth-card">
     <a class="brand-lockup auth-brand" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a>
     <h1>Log in</h1>
-    <p>Use an account to save personal remedy records and notes.</p>
-    <p class="error-message" th:if="${param.error}">The username or password was not accepted.</p>
+    <p class="error-message" th:if="${loginError != null}" th:text="${loginError}">The email is incorrect</p>
     <p class="success-message" th:if="${param.logout}">You have been logged out.</p>
     <p class="success-message" th:if="${param.registered}">Your account is ready. Please log in.</p>
     <form th:action="@{/login}" method="post">
-        <label for="username">Username</label>
+        <label for="username">Email or username</label>
         <input id="username" name="username" type="text" autocomplete="username" required autofocus>
         <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <div class="password-control"><input id="password" name="password" type="password" autocomplete="current-password" required><button class="password-visibility-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false"><svg class="eye-icon eye-icon--show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg><svg class="eye-icon eye-icon--hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 21 21M10.6 6.2A10.8 10.8 0 0 1 12 6c6.2 0 9.5 6 9.5 6a16.6 16.6 0 0 1-3.2 3.8M6.1 6.1A16.6 16.6 0 0 0 2.5 12s3.3 6 9.5 6c1.1 0 2.1-.2 3-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg><span class="sr-only">Show password</span></button></div>
+        <label class="remember-me" for="remember-me"><input id="remember-me" name="remember-me" type="checkbox"> Remember me on this device</label>
         <button class="button button-berry" type="submit">Log in</button>
     </form>
     <p class="auth-alternative">New here? <a th:href="@{/signup}">Create an account</a></p>
-    <p class="muted">Development accounts are documented in the README and must be changed before deployment.</p>
 </main>
+<script th:src="@{/js/password-visibility.js}" defer></script>
 </body>
 </html>

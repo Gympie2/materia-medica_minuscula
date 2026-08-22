@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import gympie.springboot.mmm.controller.api.HerbApiController;
+import gympie.springboot.mmm.config.CredentialAwareAuthenticationFailureHandler;
 import gympie.springboot.mmm.config.SecurityConfig;
 import gympie.springboot.mmm.dto.HerbResponse;
 import gympie.springboot.mmm.entity.PlantType;
@@ -34,6 +35,8 @@ class HerbApiControllerTests {
     private MockMvc mockMvc;
     @MockitoBean
     private HerbService herbService;
+    @MockitoBean
+    private CredentialAwareAuthenticationFailureHandler failureHandler;
 
     @Test
     void returnsSearchResultsAsJson() throws Exception {

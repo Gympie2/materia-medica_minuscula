@@ -17,7 +17,7 @@ public record HerbRequest(
         @NotNull HerbCategory category,
         @NotBlank @Size(max = 3000) String description,
         @NotBlank @Size(max = 3000) String safetySummary,
-        @NotBlank @Size(max = 2048) @URL String imageUrl,
+        @NotBlank @Size(max = 2048) @ImageLocation String imageUrl,
         @NotBlank @Size(max = 500) String imageCredit,
         @NotBlank @Size(max = 2048) @URL String imageCreditUrl,
         @NotBlank @Size(max = 2048) @URL String primarySourceUrl,

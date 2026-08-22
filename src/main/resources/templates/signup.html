@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en" xmlns:th="https://www.thymeleaf.org">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Create an account · Materia Medica</title><link rel="stylesheet" th:href="@{/css/application.css}"></head>
-<body class="narrow-page site-page">
+<body class="narrow-page site-page auth-background">
 <main class="auth-card">
     <a class="brand-lockup auth-brand" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a>
     <h1>Begin your notebook.</h1>
-    <p>Create an account to save personal remedy records and notes.</p>
     <form th:action="@{/signup}" th:object="${registration}" method="post" novalidate>
         <p class="error-message" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}">Please correct the form.</p>
         <div class="field"><label for="displayName">Display name</label><input id="displayName" th:field="*{displayName}" autocomplete="name" required><p class="field-error" th:errors="*{displayName}"></p></div>
         <div class="field"><label for="username">Username</label><input id="username" th:field="*{username}" autocomplete="username" required><p class="field-error" th:errors="*{username}"></p></div>
         <div class="field"><label for="email">Email</label><input id="email" type="email" th:field="*{email}" autocomplete="email" required><p class="field-error" th:errors="*{email}"></p></div>
-        <div class="field"><label for="password">Password</label><input id="password" type="password" th:field="*{password}" autocomplete="new-password" required><p class="field-error" th:errors="*{password}"></p></div>
-        <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password" required><p class="field-error" th:errors="*{confirmPassword}"></p></div>
+        <div class="field"><label for="password">Password</label><div class="password-control"><input id="password" type="password" th:field="*{password}" autocomplete="new-password" required><button class="password-visibility-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false"><svg class="eye-icon eye-icon--show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg><svg class="eye-icon eye-icon--hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 21 21M10.6 6.2A10.8 10.8 0 0 1 12 6c6.2 0 9.5 6 9.5 6a16.6 16.6 0 0 1-3.2 3.8M6.1 6.1A16.6 16.6 0 0 0 2.5 12s3.3 6 9.5 6c1.1 0 2.1-.2 3-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg><span class="sr-only">Show password</span></button></div><p class="field-error" th:errors="*{password}"></p></div>
+        <div class="field"><label for="confirmPassword">Confirm password</label><div class="password-control"><input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password" required><button class="password-visibility-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password confirmation" aria-pressed="false"><svg class="eye-icon eye-icon--show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg><svg class="eye-icon eye-icon--hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 21 21M10.6 6.2A10.8 10.8 0 0 1 12 6c6.2 0 9.5 6 9.5 6a16.6 16.6 0 0 1-3.2 3.8M6.1 6.1A16.6 16.6 0 0 0 2.5 12s3.3 6 9.5 6c1.1 0 2.1-.2 3-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg><span class="sr-only">Show password confirmation</span></button></div><p class="field-error" th:errors="*{confirmPassword}"></p></div>
         <button class="button button-berry" type="submit">Create account</button>
     </form>
     <p class="auth-alternative">Already have an account? <a th:href="@{/login}">Log in</a></p>
 </main>
+<script th:src="@{/js/password-visibility.js}" defer></script>
 </body>
 </html>

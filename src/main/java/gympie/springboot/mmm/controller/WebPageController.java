@@ -13,9 +13,11 @@ import gympie.springboot.mmm.entity.PlantType;
 import gympie.springboot.mmm.entity.HerbCategory;
 import gympie.springboot.mmm.entity.Role;
 import gympie.springboot.mmm.exception.ForbiddenOperationException;
+import gympie.springboot.mmm.exception.ImageUploadException;
 import gympie.springboot.mmm.exception.RegistrationException;
 import gympie.springboot.mmm.exception.ResourceConflictException;
 import gympie.springboot.mmm.service.HerbService;
+import gympie.springboot.mmm.service.ImageUploadService;
 import gympie.springboot.mmm.service.NoteService;
 import gympie.springboot.mmm.service.RegistrationService;
 import gympie.springboot.mmm.service.RecipeService;
@@ -41,16 +43,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class WebPageController {
     private final HerbService herbService;
+    private final ImageUploadService imageUploadService;
     private final UseCaseService useCaseService;
     private final RecipeService recipeService;
     private final RegistrationService registrationService;
     private final UserManagementService userManagementService;
     private final NoteService noteService;
 
-    public WebPageController(HerbService herbService, UseCaseService useCaseService, RecipeService recipeService,
+    public WebPageController(HerbService herbService, ImageUploadService imageUploadService, UseCaseService useCaseService, RecipeService recipeService,
                              RegistrationService registrationService, UserManagementService userManagementService,
                              NoteService noteService) {
         this.herbService = herbService;
+        this.imageUploadService = imageUploadService;
         this.useCaseService = useCaseService;
         this.recipeService = recipeService;
         this.registrationService = registrationService;
@@ -77,7 +81,16 @@ public class WebPageController {
     }
 
     @GetMapping("/login")
-    public String login() { return "login"; }
+    public String login(@RequestParam(required = false) String error, Model model) {
+        String message = switch (error == null ? "" : error) {
+            case "email" -> "The email is incorrect";
+            case "username" -> "The username is incorrect";
+            case "password" -> "The password is incorrect";
+            default -> null;
+        };
+        model.addAttribute("loginError", message);
+        return "login";
+    }
 
     @GetMapping("/signup")
     public String signup(Model model) {
@@ -242,22 +255,35 @@ public class WebPageController {
         return "remedies/list";
     }
 
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin/herbs/new")
     public String newHerb(Model model) {
         populateHerbForm(model, new HerbForm(), "Create herb", "/admin/herbs");
         return "herbs/form";
     }
 
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/admin/herbs")
     public String createHerb(@Valid @ModelAttribute("herb") HerbForm herb, BindingResult bindingResult, Model model) {
+        validateImageSource(herb, bindingResult);
         if (bindingResult.hasErrors()) {
             populateHerbForm(model, herb, "Create herb", "/admin/herbs");
             return "herbs/form";
         }
-        HerbResponse created = herbService.create(herb.toRequest());
-        return "redirect:/herbs/" + created.id();
+        String uploadedImageUrl = storeSelectedImage(herb, bindingResult);
+        if (bindingResult.hasErrors()) {
+            populateHerbForm(model, herb, "Create herb", "/admin/herbs");
+            return "herbs/form";
+        }
+        try {
+            HerbResponse created = herbService.create(herb.toRequest());
+            return "redirect:/herbs/" + created.id();
+        } catch (RuntimeException exception) {
+            if (uploadedImageUrl != null) {
+                imageUploadService.deleteManagedImage(uploadedImageUrl);
+            }
+            throw exception;
+        }
     }
 
     @PreAuthorize("hasRole('ADMIN')")
@@ -271,12 +297,29 @@ public class WebPageController {
     @PostMapping("/admin/herbs/{id}")
     public String updateHerb(@PathVariable Long id, @Valid @ModelAttribute("herb") HerbForm herb,
                              BindingResult bindingResult, Model model) {
+        validateImageSource(herb, bindingResult);
         if (bindingResult.hasErrors()) {
             populateHerbForm(model, herb, "Edit herb", "/admin/herbs/" + id);
             return "herbs/form";
         }
-        herbService.update(id, herb.toRequest());
-        return "redirect:/herbs/" + id;
+        HerbResponse existing = herbService.findById(id);
+        String uploadedImageUrl = storeSelectedImage(herb, bindingResult);
+        if (bindingResult.hasErrors()) {
+            populateHerbForm(model, herb, "Edit herb", "/admin/herbs/" + id);
+            return "herbs/form";
+        }
+        try {
+            HerbResponse updated = herbService.update(id, herb.toRequest());
+            if (uploadedImageUrl != null || !Objects.equals(existing.imageUrl(), updated.imageUrl())) {
+                imageUploadService.deleteManagedImage(existing.imageUrl());
+            }
+            return "redirect:/herbs/" + id;
+        } catch (RuntimeException exception) {
+            if (uploadedImageUrl != null) {
+                imageUploadService.deleteManagedImage(uploadedImageUrl);
+            }
+            throw exception;
+        }
     }
 
     @PreAuthorize("hasRole('ADMIN')")
@@ -363,6 +406,28 @@ public class WebPageController {
         model.addAttribute("herbCategories", Arrays.asList(HerbCategory.values()));
         model.addAttribute("formTitle", title);
         model.addAttribute("formAction", action);
+    }
+
+    private void validateImageSource(HerbForm herb, BindingResult bindingResult) {
+        boolean hasImageUrl = herb.getImageUrl() != null && !herb.getImageUrl().isBlank();
+        boolean hasUploadedImage = herb.getImageFile() != null && !herb.getImageFile().isEmpty();
+        if (!hasImageUrl && !hasUploadedImage) {
+            bindingResult.rejectValue("imageUrl", "image.required", "Enter an image URL or choose an image file.");
+        }
+    }
+
+    private String storeSelectedImage(HerbForm herb, BindingResult bindingResult) {
+        if (herb.getImageFile() == null || herb.getImageFile().isEmpty()) {
+            return null;
+        }
+        try {
+            String imageUrl = imageUploadService.store(herb.getImageFile());
+            herb.setImageUrl(imageUrl);
+            return imageUrl;
+        } catch (ImageUploadException exception) {
+            bindingResult.rejectValue("imageFile", "image.upload", exception.getMessage());
+            return null;
+        }
     }
 
     private void populateRecipeForm(Model model, RecipeForm recipe, String title, String action) {

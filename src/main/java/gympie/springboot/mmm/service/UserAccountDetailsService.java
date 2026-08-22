@@ -18,8 +18,10 @@ public class UserAccountDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) {
-        AppUser user = userRepository.findByUsername(username)
+    public UserDetails loadUserByUsername(String usernameOrEmail) {
+        String login = usernameOrEmail.trim();
+        AppUser user = userRepository.findByUsernameIgnoreCase(login)
+                .or(() -> userRepository.findByEmailIgnoreCase(login))
                 .orElseThrow(() -> new UsernameNotFoundException("Unknown user"));
         String[] authorities = user.getRoles().stream().map(role -> "ROLE_" + role.name()).toArray(String[]::new);
         return User.withUsername(user.getUsername())

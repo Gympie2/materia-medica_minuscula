@@ -258,12 +258,24 @@ fieldset legend { padding: 0 6px; }
 
 .auth-page, .error-page { display: grid; min-height: calc(100vh - 83px); place-items: center; padding: 44px 0; }
 .narrow-page { display: grid; min-height: 100vh; place-items: center; padding: 28px; }
-.auth-card, .error-card { width: min(100%, 455px); padding: 37px; border: 1px solid var(--line); border-radius: 24px; background: white; box-shadow: var(--shadow); text-align: center; }
+.auth-background { position: relative; isolation: isolate; background: linear-gradient(rgba(255, 250, 251, 0.82), rgba(248, 243, 250, 0.86)), url("/images/lavender-botanical-background.png") center / cover fixed no-repeat; }
+.auth-background::before { position: absolute; z-index: -1; inset: 0; content: ""; background: url("/images/header-hanging-vines.png") center top / min(1240px, 100%) auto no-repeat; opacity: 0.52; pointer-events: none; }
+.auth-card, .error-card { position: relative; z-index: 1; width: min(100%, 455px); padding: 37px; border: 1px solid rgba(239, 215, 222, 0.9); border-radius: 24px; background: rgba(255, 255, 255, 0.91); box-shadow: var(--shadow); text-align: center; backdrop-filter: blur(4px); }
 .auth-card h1, .error-page h1 { font-size: 2.3rem; }
 .auth-card p, .error-card p { color: var(--muted); }
 .auth-card form { display: grid; gap: 16px; margin-top: 25px; text-align: left; }
 .auth-card form input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; outline: none; }
 .auth-card form input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px var(--rose-pale); }
+.password-control { position: relative; }
+.auth-card form .password-control input { padding-right: 49px; }
+.auth-card form .password-visibility-toggle { position: absolute; z-index: 1; top: 50%; right: 5px; display: grid; width: 38px; min-height: 38px; padding: 0; margin: 0; border: 0; border-radius: 9px; place-items: center; color: var(--plum-soft); background: transparent; box-shadow: none; cursor: pointer; transform: translateY(-50%); }
+.auth-card form .password-visibility-toggle:hover { color: var(--rose-deep); background: var(--rose-faint); }
+.auth-card form .password-visibility-toggle:focus-visible { outline: 3px solid var(--rose-pale); outline-offset: 1px; }
+.eye-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.eye-icon--hide, .password-visibility-toggle[data-visible="true"] .eye-icon--show { display: none; }
+.password-visibility-toggle[data-visible="true"] .eye-icon--hide { display: block; }
+.auth-card form .remember-me { display: flex; align-items: center; gap: 9px; color: var(--plum-soft); font-size: 0.9rem; font-weight: 600; }
+.auth-card form .remember-me input { width: auto; margin: 0; accent-color: var(--rose-deep); }
 .auth-card form button { border: 0; color: white; background: var(--rose-deep); }
 .auth-card .button { width: 100%; margin-top: 7px; }
 .auth-brand { justify-content: center; margin-bottom: 25px; }

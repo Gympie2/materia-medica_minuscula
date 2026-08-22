@@ -21,20 +21,21 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Configuration
 public class DevelopmentDataInitializer {
 
+    private static final String ADMIN_USERNAME = "gympie22";
+    private static final String ADMIN_EMAIL = "victorserduletz@gmail.com";
+    private static final String ADMIN_PASSWORD = "gympieMMMbase0200";
+
     @Bean
     @Order(1)
     CommandLineRunner seedDevelopmentData(AppUserRepository users, UseCaseRepository useCases,
                                           HerbRepository herbs, RemedyRecipeRepository recipes,
                                           PasswordEncoder passwordEncoder) {
         return arguments -> {
-            if (users.count() > 0) {
+            boolean containsExistingUsers = users.count() > 0;
+            AppUser admin = ensureAdministrator(users, passwordEncoder);
+            if (containsExistingUsers) {
                 return;
             }
-
-            AppUser admin = users.save(new AppUser("admin", "admin@example.test", passwordEncoder.encode("change-me"),
-                    "Catalogue administrator", Set.of(Role.ADMIN, Role.USER)));
-            users.save(new AppUser("explorer", "explorer@example.test", passwordEncoder.encode("change-me"),
-                    "Herb explorer", Set.of(Role.USER)));
 
             UseCase calming = useCases.save(new UseCase("Calming routine", "calming", 
                     "A reported use category for relaxation-focused preparations; not a diagnosis or treatment claim.",
@@ -151,6 +152,17 @@ public class DevelopmentDataInitializer {
                     "Do not use this sample as medical advice. Check contraindications and source-specific cautions.",
                     "https://www.nccih.nih.gov/health/herbsataglance", admin, Set.of(chamomile)));
         };
+    }
+
+    private static AppUser ensureAdministrator(AppUserRepository users, PasswordEncoder passwordEncoder) {
+        AppUser admin = users.findByUsernameIgnoreCase(ADMIN_USERNAME)
+                .or(() -> users.findByEmailIgnoreCase(ADMIN_EMAIL))
+                .orElseGet(() -> new AppUser(ADMIN_USERNAME, ADMIN_EMAIL,
+                        passwordEncoder.encode(ADMIN_PASSWORD), "Victor Serduletz", Set.of(Role.ADMIN, Role.USER)));
+
+        admin.updateAccount("Victor Serduletz", ADMIN_EMAIL, Set.of(Role.ADMIN, Role.USER));
+        admin.changePassword(passwordEncoder.encode(ADMIN_PASSWORD));
+        return users.save(admin);
     }
 
     private static void saveHerb(HerbRepository herbs, String commonName, String scientificName, PlantType plantType,

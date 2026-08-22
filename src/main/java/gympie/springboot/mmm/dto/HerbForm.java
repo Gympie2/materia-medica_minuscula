@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import org.hibernate.validator.constraints.URL;
+import org.springframework.web.multipart.MultipartFile;
 
 public class HerbForm {
     @NotBlank @Size(max = 120)
@@ -23,8 +24,9 @@ public class HerbForm {
     private String description;
     @NotBlank @Size(max = 3000)
     private String safetySummary;
-    @NotBlank @Size(max = 2048) @URL
+    @Size(max = 2048) @ImageLocation
     private String imageUrl;
+    private MultipartFile imageFile;
     @NotBlank @Size(max = 500)
     private String imageCredit;
     @NotBlank @Size(max = 2048) @URL
@@ -69,6 +71,8 @@ public class HerbForm {
     public void setSafetySummary(String safetySummary) { this.safetySummary = safetySummary; }
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    public MultipartFile getImageFile() { return imageFile; }
+    public void setImageFile(MultipartFile imageFile) { this.imageFile = imageFile; }
     public String getImageCredit() { return imageCredit; }
     public void setImageCredit(String imageCredit) { this.imageCredit = imageCredit; }
     public String getImageCreditUrl() { return imageCreditUrl; }

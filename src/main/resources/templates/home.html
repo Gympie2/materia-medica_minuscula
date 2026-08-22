@@ -9,7 +9,7 @@
 <body class="site-page home-page">
 <header class="topbar">
     <a class="brand-lockup" th:href="@{/}"><img th:src="@{/images/mmm-logo.png}" alt="MMM logo"><span>Materia Medica Minuscula</span></a>
-    <nav aria-label="Main navigation"><a th:href="@{/herbs}">Explore herbs</a><a th:href="@{/remedies}">Remedies</a><a th:href="@{/sources}">Sources &amp; credits</a><a class="login-link" th:if="${currentUsername == null}" th:href="@{/login}">Log in</a><a class="profile-link" th:if="${currentUsername != null}" th:href="@{/profile}"><span>◦</span> Profile</a></nav>
+    <nav aria-label="Main navigation"><a th:href="@{/herbs}">Explore herbs</a><a th:href="@{/remedies}">Remedies</a><a th:href="@{/sources}">Sources &amp; credits</a><a class="login-link" th:if="${currentUsername == null}" th:href="@{/signup}">Sign up</a><a class="profile-link" th:if="${currentUsername != null}" th:href="@{/profile}"><span>◦</span> Profile</a></nav>
 </header>
 <section class="rose-hero">
     <div class="hero-content">

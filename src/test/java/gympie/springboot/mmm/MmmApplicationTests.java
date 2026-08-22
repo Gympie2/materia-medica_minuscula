@@ -3,16 +3,25 @@ package gympie.springboot.mmm;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import gympie.springboot.mmm.entity.HerbCategory;
+import gympie.springboot.mmm.entity.Role;
+import gympie.springboot.mmm.repository.AppUserRepository;
 import gympie.springboot.mmm.repository.HerbRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootTest
 class MmmApplicationTests {
 
     @Autowired
     private HerbRepository herbRepository;
+
+    @Autowired
+    private AppUserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Test
     void contextLoads() {
@@ -41,6 +50,17 @@ class MmmApplicationTests {
                 .allSatisfy(herb -> assertThat(herb.getImageUrl())
                         .as("seed image for %s", herb.getCommonName())
                         .isNotBlank());
+    }
+
+    @Test
+    void seedsTheConfiguredAdministratorWithBothRequiredRoles() {
+        assertThat(userRepository.findByUsernameIgnoreCase("gympie22"))
+                .get()
+                .satisfies(user -> {
+                    assertThat(user.getEmail()).isEqualTo("victorserduletz@gmail.com");
+                    assertThat(user.getRoles()).containsExactlyInAnyOrder(Role.ADMIN, Role.USER);
+                    assertThat(passwordEncoder.matches("gympieMMMbase0200", user.getPasswordHash())).isTrue();
+                });
     }
 
 }
